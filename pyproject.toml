@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "funnel-dropoff-cli"
+version = "0.1.0"
+description = "Event-log conversion funnel analyzer computing ordered step conversion, median time-between-steps, cohort splits, and dropoff diagnostics from JSONL/CSV"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Aman Hammad", email = "amanhammadk@gmail.com"},
+]
+keywords = [
+    "analytics",
+    "funnel",
+    "product-analytics",
+    "jsonl",
+    "csv",
+    "cli",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Topic :: Utilities",
+]
+
+[project.urls]
+Homepage = "https://github.com/amanhammadK/funnel-dropoff-cli"
+Repository = "https://github.com/amanhammadK/funnel-dropoff-cli"
+Issues = "https://github.com/amanhammadK/funnel-dropoff-cli/issues"
+
+[project.scripts]
+funnel-dropoff = "funnel_dropoff.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
